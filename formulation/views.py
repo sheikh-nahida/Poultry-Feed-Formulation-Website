@@ -277,14 +277,18 @@ def optimize_feed(request):
                     # RUN GA
                     # =====================================
                     result = genetic_feed_optimizer(
-                        animal_type,
-                        life_stage
+                       animal_type,
+                       life_stage
                     )
 
-                    print("Feasible:", result["feasible"])
-                    print("Violations:", result["violations"])
                     print("\nGA RESULT:")
                     print(result)
+
+                    if not result.get("success", False):
+                        print("GA Error:", result.get("error", "Unknown error"))
+                    else:
+                        print("Feasible:", result.get("feasible", False))
+                        print("Violations:", result.get("violations", []))
 
                     # =====================================
                     # SUCCESS
