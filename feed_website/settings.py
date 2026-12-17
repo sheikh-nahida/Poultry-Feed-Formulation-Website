@@ -144,3 +144,19 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 5000
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/formulation/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "loggers": {
+        "django.request": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": False,
+        },
+    },
+}
